@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#D71920" />
+<meta name="description" content="Portal de Herramientas de Muebles Jamar. Acceso rápido a herramientas corporativas." />
+<title>Portal de Herramientas | Muebles Jamar</title>
+<style>
+:root{
+  --primary:#D71920; --primary-dark:#A50F15; --gray:#666; --gray-light:#F5F5F5; --white:#fff;
+  --text:#1f2328; --border:#e3e5e8; --muted:#8a9099;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --sh-sm:0 1px 2px rgba(0,0,0,.06); --sh-md:0 4px 12px rgba(0,0,0,.08); --sh-lg:0 12px 28px rgba(0,0,0,.14);
+  --radius:12px; --radius-sm:8px; --tr:.25s ease; --max:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--gray-light);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+[hidden]{display:none!important}
+.login{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,var(--primary-dark),var(--primary));z-index:1000}
+.login__card{width:100%;max-width:400px;background:var(--white);border-radius:var(--radius);box-shadow:var(--sh-lg);padding:40px 32px;text-align:center;animation:fadeInUp .5s ease both}
+.login__logo{width:150px;height:auto;margin:0 auto 20px;display:block}
+.login__title{margin:0 0 6px;font-size:1.5rem}
+.login__subtitle{margin:0 0 28px;color:var(--gray);font-size:.95rem}
+.login__form{text-align:left}
+.login__label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.login__input{width:100%;padding:12px 14px;font-size:1rem;border:1px solid var(--border);border-radius:var(--radius-sm);transition:border-color var(--tr),box-shadow var(--tr)}
+.login__input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(215,25,32,.15);outline:none}
+.login__error{margin:10px 0 0;color:var(--primary-dark);font-size:.85rem}
+.login__btn{width:100%;margin-top:20px;padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1rem;font-weight:600;color:var(--white);background:var(--primary);border:none;border-radius:var(--radius-sm);transition:background var(--tr),transform var(--tr)}
+.login__btn:hover{background:var(--primary-dark)}
+.login__btn:active{transform:scale(.98)}
+.login__note{margin:22px 0 0;font-size:.78rem;color:var(--muted)}
+.header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--sh-sm)}
+.header__bar{max-width:var(--max);margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.header__brand{display:flex;align-items:center;gap:14px}
+.header__logo{width:130px;height:auto;display:block}
+.header__title{margin:0;font-size:1.25rem;line-height:1.2}
+.header__subtitle{margin:2px 0 0;font-size:.85rem;color:var(--gray)}
+.header__user{display:flex;align-items:center;gap:12px}
+.header__email{font-size:.85rem;color:var(--gray);font-weight:600}
+.header__logout{padding:8px 14px;font-size:.85rem;font-weight:600;color:var(--primary);background:transparent;border:1px solid var(--primary);border-radius:var(--radius-sm);transition:background var(--tr),color var(--tr)}
+.header__logout:hover{background:var(--primary);color:var(--white)}
+.header__search{max-width:var(--max);margin:0 auto;padding:0 24px 18px;position:relative}
+.search__icon{position:absolute;left:38px;top:50%;transform:translateY(-60%);color:var(--muted);pointer-events:none}
+.search__input{width:100%;padding:13px 16px 13px 46px;font-size:1rem;border:1px solid var(--border);border-radius:999px;background:var(--gray-light);transition:border-color var(--tr),box-shadow var(--tr),background var(--tr)}
+.search__input:focus{outline:none;background:var(--white);border-color:var(--primary);box-shadow:0 0 0 3px rgba(215,25,32,.12)}
+.main{max-width:var(--max);margin:0 auto;padding:24px;min-height:60vh}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-chip{padding:7px 14px;font-size:.85rem;font-weight:600;color:var(--gray);background:var(--white);border:1px solid var(--border);border-radius:999px;transition:all var(--tr)}
+.filter-chip:hover{border-color:var(--primary);color:var(--primary)}
+.filter-chip.is-active{background:var(--primary);border-color:var(--primary);color:var(--white)}
+.counter{margin:0;font-size:.85rem;color:var(--gray);white-space:nowrap}
+.counter strong{color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--sh-sm);transition:transform var(--tr),box-shadow var(--tr);animation:fadeInUp .4s ease both}
+.card:hover{transform:translateY(-6px);box-shadow:var(--sh-lg)}
+.card__media{aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-size:2.2rem;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.25);overflow:hidden}
+.card__media img{width:100%;height:100%;object-fit:cover}
+.card__body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card__category{align-self:flex-start;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--primary);background:rgba(215,25,32,.08);padding:3px 8px;border-radius:4px}
+.card__title{margin:4px 0 0;font-size:1.05rem;line-height:1.3}
+.card__desc{margin:0;font-size:.88rem;color:var(--gray);flex:1}
+.card__btn{margin-top:12px;align-self:flex-start;padding:8px 16px;font-size:.85rem;font-weight:600;color:var(--white);background:var(--primary);border-radius:var(--radius-sm);transition:background var(--tr)}
+.card:hover .card__btn{background:var(--primary-dark)}
+.state{text-align:center;padding:60px 20px;color:var(--muted)}
+.footer{border-top:1px solid var(--border);background:var(--white);text-align:center;padding:28px 24px;margin-top:40px}
+.footer__line{margin:0 0 6px}
+.footer__meta{margin:0;font-size:.82rem;color:var(--muted)}
+.to-top{position:fixed;right:24px;bottom:24px;width:48px;height:48px;display:grid;place-items:center;color:#fff;background:var(--primary);border:none;border-radius:50%;box-shadow:var(--sh-md);transition:background var(--tr),transform var(--tr);z-index:90}
+.to-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media (max-width:768px){.header__bar{padding:14px 18px}.header__search{padding:0 18px 16px}.search__icon{left:32px}.main{padding:20px 18px}.header__title{font-size:1.1rem}.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+@media (max-width:480px){.header__bar{flex-direction:column;align-items:flex-start}.header__user{width:100%;justify-content:space-between}.toolbar{flex-direction:column;align-items:flex-start}.grid{grid-template-columns:1fr 1fr;gap:12px}.card__body{padding:12px}.login__card{padding:32px 22px}}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login">
+  <div class="login__card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <svg class="login__logo" viewBox="0 0 300 96" role="img" aria-label="Muebles Jamar">
+      <rect width="300" height="96" rx="12" fill="#D71920"/>
+      <text x="24" y="60" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700" fill="#fff">JAMAR</text>
+      <circle cx="252" cy="48" r="18" fill="#fff"/><circle cx="252" cy="48" r="9" fill="#A50F15"/>
+    </svg>
+    <h1 id="loginTitle" class="login__title">Portal de Herramientas</h1>
+    <p class="login__subtitle">Ingresa con tu cuenta corporativa de Outlook</p>
+    <form id="loginForm" class="login__form" novalidate>
+      <label for="emailInput" class="login__label">Correo corporativo</label>
+      <input type="email" id="emailInput" class="login__input" placeholder="nombre@jamar.com" autocomplete="email" required aria-describedby="loginError" />
+      <p id="loginError" class="login__error" role="alert" hidden>Debes usar un correo con dominio <strong>@jamar.com</strong>.</p>
+      <button type="submit" class="login__btn">
+        <svg viewBox="0 0 21 21" width="18" height="18" aria-hidden="true">
+          <rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+          <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+        </svg>
+        Ingresar con Outlook
+      </button>
+    </form>
+    <p class="login__note">Acceso exclusivo para colaboradores de Muebles Jamar.</p>
+  </div>
+</div>
+
+<div id="portal" hidden>
+  <header class="header">
+    <div class="header__bar">
+      <div class="header__brand">
+        <svg class="header__logo" viewBox="0 0 300 96" role="img" aria-label="Muebles Jamar">
+          <rect width="300" height="96" rx="12" fill="#D71920"/>
+          <text x="24" y="60" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700" fill="#fff">JAMAR</text>
+          <circle cx="252" cy="48" r="18" fill="#fff"/><circle cx="252" cy="48" r="9" fill="#A50F15"/>
+        </svg>
+        <div>
+          <h1 class="header__title">Portal de Herramientas</h1>
+          <p class="header__subtitle">Acceso rápido a herramientas corporativas</p>
+        </div>
+      </div>
+      <div class="header__user">
+        <span id="userEmail" class="header__email"></span>
+        <button id="logoutBtn" class="header__logout" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+    <div class="header__search">
+      <svg class="search__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input type="search" id="searchInput" class="search__input" placeholder="Buscar herramienta por nombre, descripción o categoría..." aria-label="Buscar herramienta" autocomplete="off" />
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="toolbar">
+      <nav id="filters" class="filters" aria-label="Filtrar por categoría"></nav>
+      <p id="counter" class="counter" aria-live="polite"></p>
+    </div>
+    <section id="grid" class="grid" aria-label="Listado de herramientas"></section>
+    <div id="empty" class="state" hidden><p>No se encontraron resultados.</p></div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__line">Desarrollado para <strong>Muebles Jamar</strong></p>
+    <p class="footer__meta">Versión del Portal <span id="version"></span> &middot; Última actualización: <span id="lastUpdate"></span></p>
+  </footer>
+
+  <button id="toTop" class="to-top" type="button" aria-label="Volver arriba" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg>
+  </button>
+</div>
+
+<script>
+'use strict';
+
+/* 1. CONFIGURACION */
+var CONFIG = { version:'1.0.0', dominioPermitido:'@jamar.com' };
+
+/* ============================================================
+   2. HERRAMIENTAS  ->  EDITA ESTA LISTA
+   Campos de cada herramienta:
+     titulo      = Nombre que se muestra
+     descripcion = Texto corto debajo del nombre
+     categoria   = Sirve para los filtros de arriba
+     url         = Pagina a la que lleva al hacer clic
+     imagen      = (OPCIONAL) enlace de imagen. Si lo dejas ""
+                   se muestra un recuadro de color con la inicial.
+   Agregar  = copia una linea y cambia los datos.
+   Eliminar = borra la linea completa.
+   Cada objeto se separa con una coma al final.
+   ============================================================ */
+var HERRAMIENTAS = [
+  { titulo:"Power BI Comercial",           descripcion:"Dashboard comercial con ventas, metas y cumplimiento por tienda.", categoria:"Power BI",     url:"https://app.powerbi.com/",  imagen:"" },
+  { titulo:"Power BI Inventarios",         descripcion:"Cobertura, dias de inventario y rotacion por categoria.",           categoria:"Power BI",     url:"https://app.powerbi.com/",  imagen:"" },
+  { titulo:"Encuesta Modelo de Atencion",  descripcion:"Encuesta de calidad y experiencia del cliente en tienda.",         categoria:"Encuestas",    url:"https://forms.office.com/", imagen:"" },
+  { titulo:"Reevaluacion de Proveedores",  descripcion:"Formato de reevaluacion de proveedores nacionales de muebles.",    categoria:"Reportes",     url:"https://www.office.com/",   imagen:"" },
+  { titulo:"Portal S&OP",                  descripcion:"Planeacion integrada de ventas y operaciones (forecast vs real).", categoria:"Aplicaciones", url:"https://www.office.com/",   imagen:"" },
+  { titulo:"Mesa de Ayuda TI",             descripcion:"Registra y consulta tickets de soporte tecnologico.",              categoria:"Aplicaciones", url:"https://www.office.com/",   imagen:"" },
+  { titulo:"Intranet Jamar",               descripcion:"Comunicados, politicas y recursos internos para colaboradores.",   categoria:"Sitios Web",   url:"https://www.jamar.com/",    imagen:"" },
+  { titulo:"Reporte OTIF Logistica",       descripcion:"Indicador de entregas a tiempo y completas por centro.",           categoria:"Reportes",     url:"https://app.powerbi.com/",  imagen:"" }
+];
+
+/* 3. ESTADO Y DOM */
+var estado = { categoriaActiva:'Todas', textoBusqueda:'' };
+var dom = {
+  loginScreen:document.getElementById('loginScreen'), loginForm:document.getElementById('loginForm'),
+  emailInput:document.getElementById('emailInput'), loginError:document.getElementById('loginError'),
+  portal:document.getElementById('portal'), userEmail:document.getElementById('userEmail'),
+  logoutBtn:document.getElementById('logoutBtn'), searchInput:document.getElementById('searchInput'),
+  filters:document.getElementById('filters'), counter:document.getElementById('counter'),
+  grid:document.getElementById('grid'), empty:document.getElementById('empty'),
+  toTop:document.getElementById('toTop'), version:document.getElementById('version'),
+  lastUpdate:document.getElementById('lastUpdate')
+};
+
+/* 4. LOGIN CORPORATIVO (@jamar.com) */
+function esCorreoValido(email){
+  var e = email.trim().toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.slice(-CONFIG.dominioPermitido.length) === CONFIG.dominioPermitido;
+}
+function manejarLogin(ev){
+  ev.preventDefault();
+  if(!esCorreoValido(dom.emailInput.value)){
+    dom.loginError.hidden=false; dom.emailInput.setAttribute('aria-invalid','true'); dom.emailInput.focus(); return;
+  }
+  dom.loginError.hidden=true; dom.emailInput.removeAttribute('aria-invalid');
+  dom.userEmail.textContent = dom.emailInput.value.trim().toLowerCase();
+  dom.loginScreen.hidden=true; dom.portal.hidden=false;
+  iniciarPortal();
+}
+function manejarLogout(){
+  dom.portal.hidden=true; dom.loginScreen.hidden=false; dom.emailInput.value=''; dom.emailInput.focus();
+}
+
+/* 5. UTILIDADES */
+function escaparHTML(t){
+  t = (t===undefined||t===null) ? '' : String(t);
+  var d=document.createElement('div'); d.textContent=t; return d.innerHTML;
+}
+function colorMedia(txt){
+  var h=0, i;
+  for(i=0;i<txt.length;i++){ h=(h*31+txt.charCodeAt(i))%360; }
+  return 'linear-gradient(135deg,hsl('+h+',55%,42%),hsl('+((h+28)%360)+',60%,32%))';
+}
+function debounce(fn,ms){
+  var t; ms = ms||120;
+  return function(){ var a=arguments; clearTimeout(t); t=setTimeout(function(){ fn.apply(null,a); }, ms); };
+}
+
+/* 6. RENDERIZADO DE TARJETAS */
+function crearTarjeta(h){
+  var titulo=escaparHTML(h.titulo), desc=escaparHTML(h.descripcion),
+      cat=escaparHTML(h.categoria||'General'), url=escaparHTML(h.url||'#'),
+      inicial=escaparHTML((h.titulo||'?').charAt(0).toUpperCase()),
+      grad=colorMedia(h.titulo||'');
+  var media;
+  if(h.imagen && h.imagen.trim() !== ''){
+    // Muestra la imagen; si falla, deja el recuadro de color con la inicial.
+    media = '<div class="card__media" style="background:'+grad+'">' +
+              '<img src="'+escaparHTML(h.imagen)+'" alt="'+titulo+'" loading="lazy" ' +
+              'onerror="this.style.display=\'none\'" /></div>';
+  } else {
+    media = '<div class="card__media" style="background:'+grad+'">'+inicial+'</div>';
+  }
+  return '<a class="card" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir '+titulo+'">' +
+           media +
+           '<div class="card__body">' +
+             '<span class="card__category">'+cat+'</span>' +
+             '<h2 class="card__title">'+titulo+'</h2>' +
+             '<p class="card__desc">'+desc+'</p>' +
+             '<span class="card__btn">Abrir</span>' +
+           '</div></a>';
+}
+function filtradas(){
+  return HERRAMIENTAS.filter(function(h){
+    var okCat = estado.categoriaActiva==='Todas' || h.categoria===estado.categoriaActiva;
+    var txt = (h.titulo+' '+h.descripcion+' '+h.categoria).toLowerCase();
+    var okBusq = estado.textoBusqueda==='' || txt.indexOf(estado.textoBusqueda) !== -1;
+    return okCat && okBusq;
+  });
+}
+function renderizar(){
+  var lista=filtradas();
+  dom.grid.innerHTML = lista.map(crearTarjeta).join('');
+  dom.empty.hidden = lista.length!==0;
+  dom.counter.innerHTML = '<strong>'+lista.length+'</strong> de '+HERRAMIENTAS.length+' herramientas';
+}
+
+/* 7. FILTROS */
+function construirFiltros(){
+  var cats=['Todas'], vistas={}, i, c;
+  for(i=0;i<HERRAMIENTAS.length;i++){
+    c=HERRAMIENTAS[i].categoria;
+    if(c && !vistas[c]){ vistas[c]=true; cats.push(c); }
+  }
+  dom.filters.innerHTML = cats.map(function(cat){
+    var act = cat===estado.categoriaActiva ? ' is-active' : '';
+    return '<button type="button" class="filter-chip'+act+'" data-categoria="'+escaparHTML(cat)+'">'+escaparHTML(cat)+'</button>';
+  }).join('');
+}
+function clicFiltro(ev){
+  var chip=ev.target.closest('.filter-chip'); if(!chip) return;
+  estado.categoriaActiva=chip.dataset.categoria;
+  var chips=dom.filters.querySelectorAll('.filter-chip'), i;
+  for(i=0;i<chips.length;i++){ chips[i].classList.toggle('is-active', chips[i]===chip); }
+  renderizar();
+}
+
+/* 8. BUSCADOR / SCROLL / FOOTER */
+var buscar=debounce(function(){ estado.textoBusqueda=dom.searchInput.value.trim().toLowerCase(); renderizar(); });
+function onScroll(){ dom.toTop.hidden = window.scrollY<400; }
+function arriba(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function footer(){
+  dom.version.textContent=CONFIG.version;
+  dom.lastUpdate.textContent=new Date().toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'});
+}
+
+/* 9. ARRANQUE */
+var iniciado=false;
+function iniciarPortal(){
+  if(iniciado) return; iniciado=true;
+  footer();
+  dom.searchInput.addEventListener('input',buscar);
+  dom.filters.addEventListener('click',clicFiltro);
+  dom.toTop.addEventListener('click',arriba);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  construirFiltros(); renderizar();
+}
+function init(){
+  dom.loginForm.addEventListener('submit',manejarLogin);
+  dom.logoutBtn.addEventListener('click',manejarLogout);
+  dom.emailInput.focus();
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
